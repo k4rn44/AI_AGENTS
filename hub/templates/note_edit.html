@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Edit note{% endblock %}
+{% block content %}
+<p class="breadcrumb">
+  {% if lesson %}<a href="{{ url_for('main.lesson', lesson_id=lesson.id) }}">{{ lesson.id }} {{ lesson.title }}</a> › {% endif %}Edit note
+</p>
+<h1>Edit note</h1>
+<form method="post" class="stack">
+  <label for="body">Note (markdown)</label>
+  <textarea id="body" name="body" rows="12" required>{{ note.body_md }}</textarea>
+  <div class="actions">
+    <button type="submit">Save</button>
+    {% if lesson %}<a href="{{ url_for('main.lesson', lesson_id=lesson.id, _anchor='note-' ~ note.id) }}">Cancel</a>{% endif %}
+  </div>
+</form>
+{% endblock %}

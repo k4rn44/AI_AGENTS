@@ -46,3 +46,29 @@ pre code[class^="language-"]::before {
 blockquote { border-left: 4px solid var(--border); margin-left: 0; padding-left: 1rem; color: var(--muted); }
 
 .lesson-nav { display: flex; justify-content: space-between; margin-top: 2rem; gap: 1rem; }
+
+.lesson-meta { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+form.inline { display: inline-flex; gap: .4rem; align-items: center; margin: 0; }
+.panel {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: .5rem; padding: .25rem 1.25rem 1rem; margin: 1rem 0;
+}
+.panel h2 { font-size: 1.05rem; }
+.panel h3 { font-size: .95rem; margin-top: 1.5rem; }
+.entry { border-top: 1px solid var(--border); padding: .5rem 0; }
+.entry h4 { font-size: .85rem; color: var(--muted); margin: .5rem 0 0; }
+.entry-body > :first-child, .entry > p:first-of-type { margin-top: .25rem; }
+.entry-meta { font-size: .8rem; color: var(--muted); }
+.stack { display: flex; flex-direction: column; gap: .35rem; margin-top: 1rem; }
+.stack label { font-size: .9rem; font-weight: 600; }
+textarea, select, button { font: inherit; }
+textarea { width: 100%; padding: .5rem; border: 1px solid var(--border); border-radius: .35rem; }
+.actions { display: flex; gap: 1rem; align-items: center; }
+button {
+  background: var(--accent); color: #fff; border: 0; border-radius: .35rem;
+  padding: .35rem .9rem; cursor: pointer;
+}
+button.link { background: none; color: var(--accent); padding: 0; text-decoration: underline; font-size: inherit; }
+.confidence { border: 0; padding: 0; display: flex; gap: 1rem; }
+.confidence legend { font-size: .9rem; font-weight: 600; margin-bottom: .25rem; }
+.confidence label { font-weight: normal; }
