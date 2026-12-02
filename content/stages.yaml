@@ -1,0 +1,14 @@
+- stage: 1
+  title: Foundations
+- stage: 2
+  title: Build an agent from scratch
+- stage: 3
+  title: Agent patterns
+- stage: 4
+  title: Frameworks and protocols
+- stage: 5
+  title: Multi-agent systems
+- stage: 6
+  title: Production agents
+- stage: 7
+  title: "Capstone: choose and build one production-style agent"

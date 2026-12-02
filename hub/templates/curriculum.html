@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Curriculum{% endblock %}
+{% block content %}
+<h1>Curriculum</h1>
+{% for stage, lessons in stages %}
+<section class="stage">
+  <h2>Stage {{ stage.number }}: {{ stage.title }}</h2>
+  {% if lessons %}
+  <table class="lessons">
+    <thead>
+      <tr><th>Lesson</th><th>Time</th><th>Status</th><th>Confidence</th></tr>
+    </thead>
+    <tbody>
+    {% for lesson in lessons %}
+      {% set status = statuses.get(lesson.id, 'not_started') %}
+      <tr>
+        <td><a href="{{ url_for('main.lesson', lesson_id=lesson.id) }}">{{ lesson.id }} {{ lesson.title }}</a></td>
+        <td>{{ lesson.est_minutes }} min</td>
+        <td><span class="status status-{{ status }}">{{ status_labels[status] }}</span></td>
+        <td>{{ confidences.get(lesson.id, '—') }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No lessons written yet.</p>
+  {% endif %}
+</section>
+{% endfor %}
+{% endblock %}

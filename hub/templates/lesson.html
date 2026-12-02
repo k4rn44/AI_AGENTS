@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.id }} {{ lesson.title }}{% endblock %}
+{% block content %}
+<p class="breadcrumb"><a href="{{ url_for('main.curriculum') }}">Curriculum</a> › Stage {{ stage.number }}: {{ stage.title }}</p>
+<h1>{{ lesson.id }} {{ lesson.title }}</h1>
+<p class="lesson-meta">
+  {{ lesson.est_minutes }} min ·
+  <span class="status status-{{ status }}">{{ status_labels[status] }}</span>
+</p>
+
+<section class="objectives">
+  <h2>Objectives</h2>
+  <ul>
+  {% for objective in lesson.objectives %}<li>{{ objective }}</li>{% endfor %}
+  </ul>
+</section>
+
+<article class="lesson-body">
+  {{ body_html|safe }}
+</article>
+
+{% if lesson.checklist %}
+<section class="checklist">
+  <h2>Checklist</h2>
+  <ul>
+  {% for item in lesson.checklist %}
+    <li><input type="checkbox" disabled {% if loop.index0 in done_items %}checked{% endif %}> {{ item }}</li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<nav class="lesson-nav">
+  {% if prev %}<a href="{{ url_for('main.lesson', lesson_id=prev.id) }}">← {{ prev.id }} {{ prev.title }}</a>{% else %}<span></span>{% endif %}
+  {% if next %}<a href="{{ url_for('main.lesson', lesson_id=next.id) }}">{{ next.id }} {{ next.title }} →</a>{% endif %}
+</nav>
+{% endblock %}

@@ -1,0 +1,48 @@
+:root {
+  --fg: #1d2330; --muted: #6b7280; --bg: #fafaf8; --card: #ffffff;
+  --border: #e3e3df; --accent: #2f5fd0; --code-bg: #f1f2f4;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--fg); background: var(--bg);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--accent); }
+.site-header {
+  background: var(--card); border-bottom: 1px solid var(--border);
+  padding: .75rem 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;
+}
+.brand { font-weight: 700; text-decoration: none; color: var(--fg); }
+.site-header ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.site-header nav a { text-decoration: none; }
+.site-header nav a[aria-current="page"] { font-weight: 700; text-decoration: underline; }
+main { max-width: 52rem; margin: 0 auto; padding: 1.5rem; }
+.muted, .breadcrumb, .lesson-meta { color: var(--muted); }
+.breadcrumb { font-size: .9rem; margin-bottom: 0; }
+
+table { border-collapse: collapse; width: 100%; background: var(--card); }
+th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--border); }
+th { font-size: .85rem; color: var(--muted); font-weight: 600; }
+
+.status { font-size: .8rem; padding: .1rem .5rem; border-radius: 1rem; background: #eceef1; white-space: nowrap; }
+.status-in_progress { background: #fff1c2; }
+.status-done { background: #d5f2dc; }
+.status-needs_revision { background: #fbd9d6; }
+
+.objectives, .checklist {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: .5rem; padding: .25rem 1.25rem; margin: 1rem 0;
+}
+.objectives h2, .checklist h2 { font-size: 1.05rem; }
+.checklist ul { list-style: none; padding-left: 0; }
+
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em;
+       background: var(--code-bg); padding: .1em .3em; border-radius: .25rem; }
+pre { background: #1f2430; color: #e6e6e6; padding: 1rem; border-radius: .5rem; overflow-x: auto; line-height: 1.45; }
+pre code { background: none; padding: 0; color: inherit; font-size: .85rem; }
+pre code[class^="language-"]::before {
+  content: attr(class); display: block; color: #8b93a7; font-size: .75rem; margin-bottom: .5rem;
+}
+blockquote { border-left: 4px solid var(--border); margin-left: 0; padding-left: 1rem; color: var(--muted); }
+
+.lesson-nav { display: flex; justify-content: space-between; margin-top: 2rem; gap: 1rem; }
